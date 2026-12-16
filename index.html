@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SHAMIKA.NET · Finance studio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <header>
+    <div class="wrap bar">
+      <strong class="logo"><i aria-hidden="true">S</i> SHAMIKA.NET</strong>
+      <nav>
+        <button data-view="Overview">Overview</button
+        ><button data-view="Transactions">Transactions</button
+        ><button data-view="Review">Review</button
+        ><button data-view="Reports">Reports</button>
+      </nav>
+      <button class="primary" id="add">＋ Add record</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar">
+      <div>
+        <small id="date"></small>
+        <h1 id="heading"></h1>
+      </div>
+      <div>
+        <button id="settings">AI setup</button> <span id="actions"></span>
+      </div>
+    </div>
+    <div id="content"></div>
+    <footer class="bar">
+      Local browser storage · USD · Optional AI
+      <div>
+        <button id="backup">Backup</button><button id="restore">Restore</button>
+        <input hidden id="file" type="file" accept=".json" />
+      </div>
+    </footer>
+  </main>
+  <dialog id="editor">
+    <form id="record">
+      <h2>Transaction details</h2>
+      <details id="importer">
+        <summary>Extract from invoice or receipt</summary>
+        <p>
+          Choose the transaction type below. Paste one USD document and verify
+          every suggested field before saving.
+        </p>
+        <textarea
+          id="source"
+          rows="5"
+          maxlength="12000"
+          placeholder="Paste invoice text"
+        ></textarea>
+        <button id="extract" type="button">Extract with AI</button>
+        <p id="feedback" role="status"></p>
+      </details>
+      <label
+        >Type<select name="kind">
+          <option>Invoice</option>
+          <option>Bill</option>
+          <option>Expense</option>
+          <option>Bank credit</option>
+          <option>Bank debit</option>
+        </select></label
+      >
+      <label
+        >Customer or supplier<input
+          required
+          name="party"
+          maxlength="100"
+          pattern=".*\S.*"
+      /></label>
+      <label
+        >Reference / invoice number<input
+          required
+          name="ref"
+          maxlength="80"
+          pattern=".*\S.*"
+      /></label>
+      <label
+        >Amount in USD<input
+          required
+          name="amount"
+          type="number"
+          step=".01"
+          min=".01"
+          max="999999999.99"
+      /></label>
+      <label>Record date<input name="day" required type="date" /></label>
+      <label>Due date<input name="due" type="date" /></label>
+      <label><input name="paid" type="checkbox" /> Paid</label>
+      <label
+        ><input name="docs" type="checkbox" /> Supporting document on
+        file</label
+      >
+      <label>Category<input name="category" maxlength="100" /></label>
+      <label>Tax note<input name="tax" maxlength="100" /></label>
+      <div class="bar">
+        <button type="button" id="cancel">Cancel</button
+        ><button class="primary">Save record</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="result">
+    <h2 id="title"></h2>
+    <pre id="details"></pre>
+    <form method="dialog"><button class="primary">Close</button></form>
+    <button id="enhance" hidden>Generate AI draft</button>
+    <pre id="draft" role="status"></pre>
+  </dialog>
+  <dialog id="setup">
+    <h2>AI connection</h2>
+    <p id="provider"></p>
+    <p>
+      For free local use, install Ollama and run
+      <code>ollama pull qwen2.5:1.5b</code>. For a custom API, see README.md.
+    </p>
+    <p>
+      Run an agent, then choose Generate AI draft. For invoices, choose Add
+      record and paste the document text.
+    </p>
+    <button id="test">Test connection</button>
+    <p id="status" role="status"></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <script src="app.js"></script>
+  <script src="ai.js"></script>
+</html>
